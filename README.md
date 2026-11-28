@@ -63,7 +63,9 @@ Run administration commands only from a trusted environment with a non-productio
 
 ## Status
 
-Foundation implementation is committed and CI-tested. External identity linking beyond Steam, account recovery/email verification, payment-provider integration, actual game reward fulfillment, artifact signing/sandboxing, and production operations remain incomplete. No production database migrations have been applied, and no production service has been deployed.
+Foundation implementation is committed and CI-tested. Player registration, login and session revocation are implemented. Discord OAuth and Steam OpenID account linking are implemented, both with provider-backed proof of ownership.
+
+Still incomplete: account recovery and email verification, live (non-test-mode) payment processing plus refunds and reconciliation, verified in-game reward and color-token fulfillment, plugin artifact signing and sandboxing, and production operations. No production database migrations have been applied, and no production service has been deployed.
 
 ## Test-mode checkout
 
@@ -84,16 +86,3 @@ npm run admin:grant -- <PLAYER_PRINCIPAL_UUID>
 ```
 
 The player principal UUID is displayed on the signed-in account page. See docs/commerce/catalog-management.md for the product, price, and per-game delivery mapping API. Do not configure delivery mappings until the target game adapter supports the declared delivery type.
-3. Run `npm install`.
-4. Run `npm run db:migrate` to apply SQL migrations.
-5. Run `npm run dev`.
-
-## Security
-- Never commit secrets or real credentials.
-- Use TLS for database and service connections.
-- Store only hashes of session/service tokens.
-- Use least-privilege service identities and scoped permissions.
-- Keep production credentials and data out of development/test environments.
-
-## Current scope
-The initial migration establishes identity, linked accounts, sessions, RBAC, service credentials, audit logs, an event outbox, and idempotency records. Authentication flows and business APIs are added in subsequent milestones.
