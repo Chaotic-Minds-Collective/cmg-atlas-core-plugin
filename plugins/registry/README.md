@@ -16,6 +16,6 @@ This package tracks metadata and state only. It does not dynamically import, exe
 - `npm run check`
 
 ## Current limitations
-- In-memory only; PostgreSQL persistence is a later step.
+- This package is an in-memory helper for manifest validation and lifecycle transitions. It performs no database access by design; the Core API persists registry state (`migrations/010_plugin_persistence.sql`, documented in `docs/api/plugins.md`).
 - Dependency version-range resolution is not implemented yet.
 - Signature verification, artifact scanning and deployment orchestration are not implemented.
